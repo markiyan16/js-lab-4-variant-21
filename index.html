@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна робота - Варіант 21</title>
+</head>
+<body>
+    <h1>Лабораторна робота (JS Functions) - Варіант 21</h1>
+    <p>Завдання: Знайти всі підмножини фіксованої довжини.</p>
+    <p>Натисніть <b>F12</b> -> <b>Console</b>, щоб побачити результат.</p>
+
+    <script>
+        // --- ЗАВДАННЯ 21: Fixed-Length Subsets ---
+        
+        function getCombinations(arr, len) {
+            // Якщо довжина, яку ми шукаємо, дорівнює 1, то просто повертаємо кожен елемент окремо
+            if (len === 1) {
+                return arr.map(val => [val]);
+            }
+
+            let result = []; // Сюди будемо складати результати
+
+            // Проходимо по масиву
+            // (arr.length - len + 1) — щоб не йти до кінця, коли букв вже не вистачить для комбінації
+            for (let i = 0; i < arr.length - len + 1; i++) {
+                
+                // Беремо поточний елемент (голову)
+                let head = arr[i];
+                
+                // Беремо всі елементи, що йдуть ПІСЛЯ нього (хвіст)
+                let tail = arr.slice(i + 1);
+                
+                // Рекурсія: просимо функцію знайти комбінації для хвоста, але вже на 1 елемент менше
+                let tailCombinations = getCombinations(tail, len - 1);
+                
+                // Приєднуємо нашу "голову" до кожної знайденої комбінації "хвоста"
+                tailCombinations.forEach(combo => {
+                    result.push([head, ...combo]);
+                });
+            }
+
+            return result;
+        }
+
+        // --- ПЕРЕВІРКА ---
+        
+        let myArray = [1, 2, 3];
+        let subSetLength = 2;
+
+        console.log("Вхідний масив:", myArray);
+        console.log("Довжина підмножини:", subSetLength);
+        
+        let answer = getCombinations(myArray, subSetLength);
+        
+        console.log("Результат:", answer); 
+        // Має вивести: [[1, 2], [1, 3], [2, 3]]
+        
+        
+        // Ще один приклад (з буквами)
+        console.log("--- Ще один приклад ---");
+        console.log(getCombinations(['A', 'B', 'C', 'D'], 3));
+        // [[A,B,C], [A,B,D], [A,C,D], [B,C,D]]
+
+    </script>
+</body>
+</html>
